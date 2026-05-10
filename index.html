@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kiki 💖</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: black; /* CHANGED TO BLACK */
+    background: linear-gradient(270deg, #ffd6e0, #ffe6f0, #fff0f5);
+    background-size: 600% 600%;
+    animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:2;
+    width:80%;
+}
+
+h1 { font-size:50px; margin-bottom:15px; }
+p { font-size:22px; min-height:60px; }
+
+/* LILY IMAGE */
+img {
+    width:150px;
+    margin-bottom:15px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+button {
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn {
+    background:#4CAF50;
+    color:white;
+}
+
+#noBtn {
+    background:#e53935;
+    color:white;
+    position:absolute;
+}
+
+button:hover {
+    transform:scale(1.15);
+}
+
+/* PROGRESS */
+.progress {
+    position:absolute;
+    top:0;
+    left:0;
+    height:5px;
+    background:black;
+    width:0%;
+}
+
+/* HEARTS */
+.heart {
+    position:absolute;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform:translateY(100vh); opacity:1; }
+    to { transform:translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="container">
+    <!-- LILY IMAGE -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Lilium_candidum_2.jpg/320px-Lilium_candidum_2.jpg">
+
+    <h1 id="title">Hey Kiki 💖</h1>
+    <p id="text"></p>
+
+    <div id="buttons" style="display:none;">
+        <button id="yesBtn" onclick="yes()">Yes 💕</button>
+        <button id="noBtn" onmouseover="escapeNo()">No 😢</button>
+    </div>
+
+    <br>
+    <button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<script>
+const scenes = [
+    "I need to tell you something...",
+    "Since we met I have been feeling something that I never expected to feel",
+    "You’re the one who stands out the most 🌸",
+    "You make everything feel better by just by being there",
+    "I didn’t expect to feel like this...",
+    "But here I am 😊",
+    "My LOVE Kiki... ❤️",
+    "Will you be my girlfriend?"
+];
+
+let scene = 0;
+let char = 0;
+
+function typeScene() {
+    let text = document.getElementById("text");
+    let current = scenes[scene];
+
+    if (char < current.length) {
+        text.innerHTML += current.charAt(char);
+        char++;
+        setTimeout(typeScene, 40);
+    } else {
+        if (scene < scenes.length - 1) {
+            setTimeout(nextScene, 1200);
+        } else {
+            document.getElementById("buttons").style.display = "block";
+        }
+    }
+}
+
+function nextScene() {
+    scene++;
+    char = 0;
+    document.getElementById("text").innerHTML = "";
+    updateProgress();
+    typeScene();
+}
+
+function updateProgress() {
+    let percent = (scene / (scenes.length - 1)) * 100;
+    document.getElementById("progress").style.width = percent + "%";
+}
+
+typeScene();
+
+// NO BUTTON
+function escapeNo() {
+    let btn = document.getElementById("noBtn");
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// YES
+function yes() {
+    document.body.innerHTML = `
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+        <h1>MY LOVEEEEE YOU SAID YESSS YAYYYYYY 😭💖</h1>
+        <p> I LOVEEEE YOU SOOOO MUCHHHH!!!!! 🥰</p>
+    </div>
+    `;
+    confetti();
+}
+
+// MUSIC
+function toggleMusic() {
+    let music = document.getElementById("music");
+    music.paused ? music.play() : music.pause();
+}
+
+// HEARTS
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+}, 250);
+
+// CONFETTI
+function confetti() {
+    for (let i = 0; i < 120; i++) {
+        let c = document.createElement("div");
+        c.style.position = "absolute";
+        c.style.width = "8px";
+        c.style.height = "8px";
+        c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.top = "-10px";
+        document.body.appendChild(c);
+
+        let fall = setInterval(() => {
+            c.style.top = parseFloat(c.style.top) + 5 + "px";
+            if (parseFloat(c.style.top) > window.innerHeight) {
+                c.remove();
+                clearInterval(fall);
+            }
+        }, 20);
+    }
+}
+</script>
+
+</body>
+</html>
